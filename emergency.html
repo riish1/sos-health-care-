@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency SOS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="emergency-page">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><span class="material-icons">menu</span> Menu</h2>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-item" onclick="showSection('emergency-section')">
+                <span class="material-icons">edit</span>
+                <span>Emergency Message</span>
+            </div>
+            
+            <div class="menu-item" onclick="showSection('contacts-section')">
+                <span class="material-icons">contacts</span>
+                <span>Emergency Contacts</span>
+            </div>
+            
+            <div class="menu-item" onclick="showSection('rate-section')">
+                <span class="material-icons">star</span>
+                <span>Rate Us</span>
+            </div>
+            
+            <div class="menu-item" onclick="showSection('about-section')">
+                <span class="material-icons">info</span>
+                <span>About</span>
+            </div>
+            
+            <div class="menu-item logout" onclick="logout()">
+                <span class="material-icons">logout</span>
+                <span>Logout</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Content Panel -->
+    <div class="content-panel" id="content-panel">
+        <div class="content-header">
+            <button class="back-btn" onclick="hideContentPanel()">
+                <span class="material-icons">arrow_back</span> Back
+            </button>
+            <h2 id="content-title">Emergency Message</h2>
+        </div>
+        
+        <div class="content-body">
+            <!-- Emergency Message Section -->
+            <div id="emergency-section" class="content-section">
+                <textarea id="emergencyMessage" placeholder="I need help! My current location will be automatically added..."></textarea>
+                <button class="save-btn" onclick="saveMessage()">
+                    <span class="material-icons">save</span> Save Message
+                </button>
+            </div>
+            
+            <!-- Contacts Section -->
+            <div id="contacts-section" class="content-section">
+                <h3>Add New Contact</h3>
+                <div class="form-group">
+                    <input type="text" id="contactName" placeholder="Name">
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="contactPhone" placeholder="Phone Number">
+                </div>
+                <button class="add-btn" onclick="addContact()">
+                    <span class="material-icons">add</span> Add Contact
+                </button>
+                
+                <h3>Your Emergency Contacts</h3>
+                <div id="contactsList" class="contacts-list">
+                    <!-- Contacts will be added here -->
+                </div>
+            </div>
+            
+            <!-- Rate Us Section -->
+            <div id="rate-section" class="content-section">
+                <h3>Rate Our App</h3>
+                <div class="rating-stars">
+                    <span class="material-icons" onclick="rateApp(1)">star_border</span>
+                    <span class="material-icons" onclick="rateApp(2)">star_border</span>
+                    <span class="material-icons" onclick="rateApp(3)">star_border</span>
+                    <span class="material-icons" onclick="rateApp(4)">star_border</span>
+                    <span class="material-icons" onclick="rateApp(5)">star_border</span>
+                </div>
+                <p>Thank you for your feedback!</p>
+            </div>
+            
+            <!-- About Section -->
+            <div id="about-section" class="content-section">
+                <h3>About SOS Alert</h3>
+                <p>This app helps you send emergency alerts to your contacts with your current location.</p>
+                <p>Version 1.0</p>
+                <p>Developed with ❤️ for your safety</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="emergency-container">
+            <div id="sosButton" class="sos-button">
+                <span>SOS</span>
+                <div class="sos-subtext">PRESS IN EMERGENCY</div>
+            </div>
+            
+            <!-- Confirmation Modal -->
+            <div id="confirmationModal" class="modal">
+                <div class="modal-content">
+                    <span class="material-icons modal-icon">check_circle</span>
+                    <h3>Emergency Alert Sent!</h3>
+                    <p id="confirmationMessage">Your emergency message has been sent to all contacts.</p>
+                    <button class="modal-btn" onclick="closeModal()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

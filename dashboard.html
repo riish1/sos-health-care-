@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Settings - SOS Alert</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Emergency Settings</h1>
+            <button id="logoutBtn" class="btn logout">Logout</button>
+        </header>
+        
+        <main>
+            <div class="settings-card">
+                <h2>Emergency Contacts</h2>
+                
+                <div id="contactsContainer">
+                    <!-- Contacts will be added here -->
+                </div>
+                
+                <button id="addContactBtn" class="btn secondary">+ Add Contact</button>
+                
+                <div class="form-group">
+                    <label for="emergencyMessage">Emergency Message</label>
+                    <textarea id="emergencyMessage" rows="4" placeholder="I need help! My current location is..."></textarea>
+                    <small>This message will be sent to all your emergency contacts</small>
+                </div>
+                
+                <button id="saveSettingsBtn" class="btn">Save Settings</button>
+                
+                <div class="emergency-access">
+                    <a href="emergency.html" class="btn emergency">Go to Emergency Page</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
